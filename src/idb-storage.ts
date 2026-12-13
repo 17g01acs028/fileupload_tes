@@ -1,0 +1,16 @@
+// lib/idb-storage.ts
+import { get, set, del } from 'idb-keyval';
+import { StateStorage } from 'zustand/middleware';
+
+export const idbStorage: StateStorage = {
+    getItem: async (name) => {
+        const value = await get<string>(name);
+        return value ?? null;
+    },
+    setItem: async (name, value) => {
+        await set(name, value);
+    },
+    removeItem: async (name) => {
+        await del(name);
+    },
+};

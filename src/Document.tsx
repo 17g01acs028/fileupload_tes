@@ -5,6 +5,7 @@ import { BLOCKED_EXTENSIONS, dummyRequest, FILE_TYPES } from './FileUtils';
 import type { UploadFile } from 'antd/es/upload/interface';
 import { RcFile } from 'antd/lib/upload';
 import { compressImage } from './filecompressor';
+import {useOnlineRegFormStore} from "@/hooks/useOnlineRegForm";
 
 interface OwnProps {}
 type Props = OwnProps;
@@ -42,6 +43,8 @@ const resolveFileMime = (file: RcFile): string => {
 
 export const Documents: FunctionComponent<Props> = () => {
     const [form] = Form.useForm();
+    const setDocuments = useOnlineRegFormStore((state) => state.setDocuments);
+
 
     const allowedConfigs = ALLOWED_TYPES.map((type) => FILE_TYPES[type]).filter(Boolean);
     const allowedMimes = allowedConfigs.map((config) => config.mime);
@@ -156,6 +159,7 @@ export const Documents: FunctionComponent<Props> = () => {
                     })
             );
 
+            setDocuments(finalObj);
             console.log('Submitted documents:', finalObj);
             message.success('Documents submitted successfully!');
         } catch (e: any) {
